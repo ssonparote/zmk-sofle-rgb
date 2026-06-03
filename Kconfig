@@ -1,0 +1,25 @@
+config ZMK_SOFLE_RGB
+    bool "Sofle per-key cluster RGB lighting"
+    help
+      Drives the WS2812 per-key LED strip directly with layer-aware
+      cluster colors. Disables ZMK's built-in underglow effect system.
+
+if ZMK_SOFLE_RGB
+
+config SOFLE_RGB_LEFT
+    bool "Left half LED mapping"
+    help
+      Compile the left-half LED index table (arrow cluster colors).
+
+config SOFLE_RGB_RIGHT
+    bool "Right half LED mapping"
+    help
+      Compile the right-half LED index table (numpad cluster colors).
+
+config ZMK_SOFLE_RGB_DIAGNOSE
+    bool "LED diagnostic mode"
+    help
+      Cycles through LED indices 0-28 one per second (white flash).
+      Flash with this enabled to map physical key positions to LED indices.
+
+endif
